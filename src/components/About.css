@@ -1,0 +1,96 @@
+/* 왼쪽 여백의 이어지는 선과 역 표시 (소개 · 일하는 방식 공통) */
+.station {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  margin-bottom: var(--s5);
+  color: var(--c-sub);
+}
+.station::before {
+  content: '';
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: var(--c-signal);
+}
+
+.about {
+  position: relative;
+  padding: var(--gap-section) 0;
+}
+/* 갈림길 가운데 선이 소개로 이어집니다 */
+.about::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--line-w);
+  height: var(--s5);
+  margin-left: -1px;
+  background: var(--c-signal);
+}
+.about__grid {
+  display: grid;
+  grid-template-columns: 4fr 7fr;
+  gap: var(--s5);
+  align-items: start;
+}
+.about__photo {
+  aspect-ratio: 3 / 4;
+}
+.about__body {
+  display: grid;
+  gap: var(--s3);
+}
+.about__name {
+  color: var(--c-sub);
+}
+.about__plates {
+  display: grid;
+  gap: var(--s2);
+  margin-top: var(--s4);
+  max-width: var(--w-line);
+}
+.about__plate {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: var(--s3);
+  padding: var(--s3);
+}
+.about__plate dt {
+  color: var(--c-sub);
+  padding-top: 4px;
+}
+.about__plate dd {
+  margin: 0;
+  display: grid;
+  gap: var(--s1);
+}
+.about__tool {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: var(--s2);
+}
+.about__tool-k {
+  color: var(--c-small);
+  padding-top: 4px;
+}
+
+@media (max-width: 767px) {
+  .about__grid {
+    grid-template-columns: 1fr;
+    gap: var(--s4);
+  }
+  .about__photo {
+    width: 64%;
+  }
+  .about__plate {
+    grid-template-columns: 1fr;
+    gap: var(--s1);
+  }
+  .about__tool {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

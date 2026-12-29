@@ -1,0 +1,231 @@
+.topbar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  height: var(--topbar-h);
+  transition:
+    background-color var(--d-fast) var(--ease),
+    color var(--d-fast) var(--ease),
+    opacity var(--d-normal) var(--ease);
+}
+.topbar.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+.topbar--dark {
+  color: var(--c-white);
+  background: linear-gradient(rgba(17, 17, 17, 0.55), rgba(17, 17, 17, 0));
+}
+.topbar--light {
+  color: var(--c-black);
+  background: var(--c-white);
+  box-shadow: 0 1px 0 var(--c-line);
+}
+.topbar__inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--s5);
+  padding: 0 var(--side);
+}
+.topbar__logo {
+  min-height: var(--touch);
+  min-width: var(--touch);
+  font: 800 24px / 1 var(--f-mono);
+  text-align: left;
+}
+
+/* 데스크톱 노선 */
+.topbar__route {
+  position: relative;
+  flex: 1;
+  max-width: 640px;
+  margin-left: auto;
+  height: var(--touch);
+  margin-right: 48px;
+}
+.topbar__rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: var(--line-w);
+  margin-top: -1px;
+  background: currentColor;
+  opacity: 1;
+}
+.topbar--dark .topbar__rail {
+  background: rgba(255, 255, 255, 0.35);
+}
+.topbar--light .topbar__rail {
+  background: var(--c-line);
+}
+.topbar__rail-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--c-signal);
+  transition: width var(--d-fast) var(--ease);
+}
+.topbar__marker {
+  position: absolute;
+  top: 50%;
+  width: var(--dot-now);
+  height: var(--dot-now);
+  border-radius: 50%;
+  background: var(--c-signal);
+  transform: translate(-50%, -50%);
+  transition:
+    left var(--d-fast) var(--ease),
+    opacity var(--d-fast) var(--ease);
+}
+.topbar__marker.is-off {
+  opacity: 0;
+}
+.topbar__stations li {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  transform: translateX(-50%);
+}
+.topbar__station {
+  position: relative;
+  height: 100%;
+  min-width: var(--touch);
+  padding: 0 var(--s1);
+  font: 500 var(--t-label) / 1 var(--f-mono);
+  white-space: nowrap;
+}
+/* 글자는 선 아래쪽, 점은 선 위 */
+.topbar__station {
+  padding-top: 30px;
+}
+.topbar__station::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+}
+.topbar__station.is-passed::before {
+  background: var(--c-signal);
+}
+.topbar__station.is-now {
+  font-weight: 800;
+}
+.topbar__burger {
+  display: none;
+}
+
+/* 모바일 */
+@media (max-width: 767px) {
+  .topbar__route {
+    display: none;
+  }
+  .topbar__inner {
+    justify-content: space-between;
+  }
+  .topbar__burger,
+  .menu__close {
+    display: inline-grid;
+    place-content: center;
+    gap: 6px;
+    width: var(--touch);
+    height: var(--touch);
+    margin-right: -10px;
+  }
+  .topbar__burger span,
+  .menu__close span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: currentColor;
+  }
+}
+
+/* 모바일 메뉴: 세로 노선도 */
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--c-black);
+  color: var(--c-white);
+  padding: calc(var(--topbar-h) + var(--s4)) var(--side) var(--s4);
+  transform: translateY(-100%);
+  visibility: hidden;
+  transition:
+    transform var(--d-normal) var(--ease),
+    visibility 0s linear var(--d-normal);
+}
+.menu.is-open {
+  transform: none;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.menu__close {
+  position: absolute;
+  top: calc((var(--topbar-h) - var(--touch)) / 2);
+  right: var(--side);
+}
+.menu__close span {
+  grid-area: 1 / 1;
+}
+.menu__close span:first-child {
+  transform: rotate(45deg);
+}
+.menu__close span:last-child {
+  transform: rotate(-45deg);
+}
+.menu__list {
+  position: relative;
+  display: grid;
+  gap: var(--s4);
+  padding-left: var(--s4);
+}
+.menu__list::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 12px;
+  bottom: 12px;
+  width: var(--line-w);
+  background: var(--c-signal);
+}
+.menu__list li {
+  position: relative;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity var(--d-normal) var(--ease),
+    transform var(--d-normal) var(--ease);
+  transition-delay: calc(var(--i) * var(--stagger));
+}
+.menu.is-open .menu__list li {
+  opacity: 1;
+  transform: none;
+}
+.menu__dot {
+  position: absolute;
+  left: calc(-1 * var(--s4));
+  top: 50%;
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: var(--c-black);
+  border: 2px solid var(--c-signal);
+  transform: translateY(-50%);
+}
+.menu__dot.is-now {
+  width: var(--dot-now);
+  height: var(--dot-now);
+  left: calc(-1 * var(--s4) - 2px);
+  background: var(--c-signal);
+}
+.menu__item {
+  min-height: var(--touch);
+  font-weight: 700;
+  font-size: var(--t-big);
+}

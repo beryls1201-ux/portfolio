@@ -1,0 +1,109 @@
+.contact {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: var(--c-black);
+  color: var(--c-white);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.contact__scene {
+  position: relative;
+  order: 2;
+  overflow: hidden;
+}
+.contact__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* 바닥 선: 사진 속 바닥 선(가운데, 아래 끝 → 문턱 73%)을 따라 그려집니다. */
+.contact__floorline {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: var(--line-w);
+  height: 27%;
+  margin-left: -1px;
+  background: var(--c-signal);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform var(--d-scene) var(--ease);
+}
+.contact.is-shown .contact__floorline {
+  transform: scaleY(1);
+}
+.contact__body {
+  order: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--s3);
+  padding: calc(var(--topbar-h) + var(--s5)) var(--side) var(--s5);
+}
+.contact__small {
+  color: var(--c-dark-sub);
+}
+.contact__plates {
+  display: grid;
+  gap: var(--s1);
+  margin-top: var(--s4);
+  max-width: 480px;
+}
+.contact__plate {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  align-items: center;
+  gap: var(--s2);
+  min-height: var(--touch);
+  padding: var(--s2) var(--s3);
+  background: #222;
+  color: var(--c-white);
+  text-align: left;
+  transition: background-color var(--d-fast) var(--ease);
+}
+.contact__plate:hover {
+  background: #2c2c2c;
+}
+.contact__plate .t-label {
+  color: var(--c-dark-small);
+}
+.contact__plate[aria-disabled='true'] {
+  cursor: default;
+}
+.contact__value {
+  font-size: var(--t-small);
+}
+.contact__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+}
+.contact__buttons .pill--line {
+  color: var(--c-white);
+}
+.contact__foot {
+  margin-top: var(--s5);
+  color: var(--c-dark-small);
+}
+.contact__top {
+  min-height: var(--touch);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  .contact {
+    grid-template-columns: 1fr;
+  }
+  .contact__scene {
+    order: 1;
+    aspect-ratio: 4 / 5;
+  }
+  .contact__body {
+    order: 2;
+    padding-top: var(--s5);
+  }
+}

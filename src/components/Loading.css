@@ -1,0 +1,102 @@
+.loading {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--c-black);
+  color: var(--c-white);
+  display: grid;
+  place-items: center;
+  transition: background-color var(--d-scene) var(--ease);
+}
+.loading.is-leaving {
+  background-color: rgba(17, 17, 17, 0);
+  pointer-events: none;
+}
+.loading__skip {
+  position: absolute;
+  top: var(--s3);
+  right: var(--side);
+  min-height: var(--touch);
+  padding: 0 var(--s3);
+  border: 1px solid var(--c-dark-small);
+  border-radius: 999px;
+  color: var(--c-dark-sub);
+  font: 500 var(--t-label) var(--f-mono);
+  transition: opacity var(--d-fast) var(--ease);
+}
+.loading.is-leaving .loading__skip {
+  opacity: 0;
+}
+.loading__center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s5);
+  width: min(560px, calc(100vw - var(--side) * 2));
+}
+.loading__label {
+  font: 800 var(--t-display) / 1 var(--f-mono);
+  transform-origin: center;
+  transition: transform var(--d-scene) var(--ease);
+}
+.loading__track {
+  position: relative;
+  width: 100%;
+  height: var(--line-w);
+  background: #333;
+  transition:
+    transform var(--d-scene) var(--ease),
+    opacity var(--d-scene) var(--ease);
+}
+.loading.is-leaving .loading__track {
+  transform: translateY(calc(-50vh + var(--topbar-h) / 2)) scaleX(0.4);
+  opacity: 0;
+}
+.loading__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--c-signal);
+  transform-origin: left center;
+  transition: transform var(--d-fast) linear;
+}
+.loading__stations {
+  position: absolute;
+  inset: 0;
+}
+.loading__stations li {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, calc(-1 * var(--dot) / 2));
+}
+.loading__stations li:nth-child(1) { left: 25%; }
+.loading__stations li:nth-child(2) { left: 50%; }
+.loading__stations li:nth-child(3) { left: 75%; }
+.loading__stations li:nth-child(4) { left: 100%; }
+.loading__dot {
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: #333;
+  transition: background-color var(--d-normal) var(--ease);
+}
+.loading__name {
+  margin-top: var(--s2);
+  white-space: nowrap;
+  font: 500 var(--t-label) var(--f-mono);
+  color: var(--c-dark-small);
+  transition: color var(--d-normal) var(--ease);
+}
+.loading__stations li.is-on .loading__dot {
+  background: var(--c-signal);
+}
+.loading__stations li.is-on .loading__name {
+  color: var(--c-white);
+}
+@media (max-width: 767px) {
+  .loading__name {
+    font-size: var(--t-label);
+  }
+}

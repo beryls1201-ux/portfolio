@@ -1,0 +1,87 @@
+.band {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: var(--topbar-h);
+  z-index: 45;
+  background: var(--c-white);
+  border-bottom: 1px solid var(--c-line);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--d-normal) var(--ease);
+}
+.band.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+.band__row {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  width: 100%;
+  min-height: var(--band-h);
+  padding: 0 var(--side);
+  text-align: left;
+}
+.band__floors {
+  white-space: nowrap;
+  color: var(--c-small);
+}
+.band__floors .is-now {
+  color: var(--c-black);
+  font-weight: 800;
+}
+/* 지금 층은 글자 대신 밑줄로 신호색 (글자에는 신호색을 쓰지 않습니다) */
+.band__floors .is-now {
+  text-decoration: underline;
+  text-decoration-color: var(--c-signal);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.band__sep {
+  color: var(--c-line);
+}
+.band__bar {
+  width: 1px;
+  height: 16px;
+  background: var(--c-line);
+}
+.band__step {
+  flex: 1;
+  font-weight: 600;
+  font-size: var(--t-small);
+  min-width: 0;
+}
+.band__caret {
+  transition: transform var(--d-normal) var(--ease);
+}
+.band__caret.is-open {
+  transform: rotate(180deg);
+}
+.band__list {
+  display: grid;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height var(--d-normal) var(--ease);
+  background: var(--c-white);
+}
+.band__list.is-open {
+  max-height: 320px;
+  border-top: 1px solid var(--c-line);
+}
+.band__list button {
+  width: 100%;
+  min-height: var(--touch);
+  padding: 0 var(--side);
+  text-align: left;
+  font-size: var(--t-small);
+}
+.band__list button.is-now {
+  font-weight: 700;
+  box-shadow: inset 4px 0 0 var(--c-signal);
+}
+@media (min-width: 768px) {
+  .band {
+    display: none;
+  }
+}

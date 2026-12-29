@@ -1,0 +1,69 @@
+.stops {
+  position: relative;
+  display: grid;
+  gap: var(--s2);
+}
+.stops::before {
+  content: '';
+  position: absolute;
+  left: 11px;
+  top: 4px;
+  bottom: 4px;
+  width: var(--line-w);
+  background: var(--c-signal);
+}
+.stops__floor {
+  display: grid;
+  gap: 0;
+}
+.stops__floor-name {
+  padding-left: 40px;
+  color: var(--c-small);
+}
+.stops__group {
+  display: grid;
+}
+.stops__stop > button,
+.stops__stop > .stops__dot-row {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  align-items: center;
+  column-gap: var(--s2);
+  width: 100%;
+  min-height: 28px;
+  text-align: left;
+  font-size: var(--t-small);
+  color: var(--c-sub);
+}
+.stops__stop > button {
+  min-height: var(--touch);
+}
+.stops__dot {
+  justify-self: center;
+  position: relative;
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: var(--c-white);
+  border: 2px solid var(--c-signal);
+  transition:
+    width var(--d-fast) var(--ease),
+    height var(--d-fast) var(--ease),
+    background-color var(--d-fast) var(--ease);
+}
+.stops__stop.is-passed .stops__dot {
+  background: var(--c-signal);
+}
+.stops__stop.is-now .stops__dot {
+  width: var(--dot-now);
+  height: var(--dot-now);
+  background: var(--c-signal);
+}
+.stops__stop.is-now > button {
+  color: var(--c-black);
+  font-weight: 700;
+}
+.stops__label .t-label {
+  color: var(--c-small);
+  margin-right: 4px;
+}

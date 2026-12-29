@@ -1,0 +1,78 @@
+/* 값은 docs/03-design-system.md, docs/04-interaction.md에서만 가져옵니다. 여기 한 곳에만 등록합니다. */
+:root {
+  /* 색 */
+  --c-black: #111111;
+  --c-white: #ffffff;
+  --c-paper: #f4f4f2;
+  --c-sub: #555555;
+  --c-small: #6b6b6b;
+  --c-dark-sub: #b3b3b3;
+  --c-dark-small: #8f8f8f;
+  --c-line: #e0e0e0;
+  --c-signal: #f05a22;
+
+  /* 글꼴 */
+  --f-kr: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --f-mono: 'Azeret Mono', ui-monospace, monospace;
+
+  /* 글자 크기 (데스크톱) */
+  --t-display: 96px;
+  --t-bignum: 160px;
+  --t-big: 48px;
+  --t-step: 32px;
+  --t-sub: 22px;
+  --t-body: 18px;
+  --t-small: 14px;
+  --t-label: 13px;
+  --lh-body: 1.7;
+
+  /* 폭 · 간격 */
+  --w-max: 1200px;
+  --w-line: 680px;
+  --side: 96px;
+  --s1: 8px;
+  --s2: 16px;
+  --s3: 24px;
+  --s4: 40px;
+  --s5: 64px;
+  --s6: 120px;
+  --gap-section: 160px;
+  --gap-step: 120px;
+  --topbar-h: 64px;
+  --band-h: 44px;
+
+  /* 모양 */
+  --r-plate: 4px;
+  --line-w: 2px;
+  --dot: 12px;
+  --dot-now: 16px;
+  --touch: 44px;
+
+  /* 속도 */
+  --d-fast: 0.2s;
+  --d-normal: 0.4s;
+  --d-scene: 1s;
+  --stagger: 0.1s;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1); /* ease-out */
+}
+
+@media (max-width: 1199px) {
+  :root {
+    --side: 48px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --t-display: 48px;
+    --t-big: 28px;
+    --t-step: 22px;
+    --t-sub: 18px;
+    --t-body: 16px;
+    --t-small: 13px;
+    --t-label: 12px;
+    --side: 24px;
+    --gap-section: 96px;
+    --gap-step: 72px;
+  }
+}

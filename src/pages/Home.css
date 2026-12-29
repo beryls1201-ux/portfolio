@@ -1,0 +1,15 @@
+/* 갈림길로 바로 이동했을 때 가볍게 나타나기 */
+.home.is-arrive {
+  animation: arrive var(--d-normal) var(--ease);
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.home.is-arrive--scene {
+  animation-duration: var(--d-scene);
+}

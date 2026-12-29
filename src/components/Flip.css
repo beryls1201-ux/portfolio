@@ -1,0 +1,31 @@
+.flip {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+}
+.flip__ghost {
+  visibility: hidden;
+}
+.flip__item {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+  transition: transform var(--d-normal) var(--ease);
+}
+.flip__item.is-now {
+  transform: none;
+}
+.flip__item.is-in-up,
+.flip__item.is-out-down {
+  transform: translateY(100%);
+}
+.flip__item.is-in-down,
+.flip__item.is-out-up {
+  transform: translateY(-100%);
+}
+.flip__item.is-in-up,
+.flip__item.is-in-down {
+  transition: none;
+}

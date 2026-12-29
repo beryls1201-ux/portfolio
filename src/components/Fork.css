@@ -1,0 +1,211 @@
+.fork {
+  color: var(--c-black);
+}
+.fork--stage {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity var(--d-normal) var(--ease);
+}
+.fork--stage.is-visible {
+  opacity: 1;
+}
+.fork--static {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  background: var(--c-black);
+}
+.fork--section {
+  position: relative;
+  background: var(--c-black);
+  padding: calc(var(--topbar-h) + var(--s3)) 0 var(--s5);
+}
+
+.fork__picture {
+  position: relative;
+  overflow: hidden;
+}
+.fork--stage .fork__picture,
+.fork--static .fork__picture {
+  position: absolute;
+  inset: 0;
+}
+.fork--section .fork__picture {
+  aspect-ratio: 16 / 9;
+}
+.fork__zoom {
+  position: absolute;
+  inset: 0;
+  transition: transform var(--d-scene) var(--ease);
+}
+.fork.is-zoom .fork__zoom {
+  transform: scale(4);
+}
+.fork__half {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.fork__half--left {
+  clip-path: inset(0 50% 0 0);
+}
+.fork__half--right {
+  clip-path: inset(0 0 0 50%);
+}
+.fork__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  transition: transform var(--d-fast) var(--ease);
+}
+.fork__dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(17, 17, 17, 0.4);
+  opacity: 0;
+  transition: opacity var(--d-fast) var(--ease);
+}
+/* 올리기: 그쪽 반이 3% 커지고 반대쪽은 검정 40%로 어두워집니다. */
+.fork.is-left .fork__half--left .fork__img,
+.fork.is-right .fork__half--right .fork__img {
+  transform: scale(1.03);
+}
+.fork.is-left .fork__half--right .fork__dim,
+.fork.is-right .fork__half--left .fork__dim {
+  opacity: 1;
+}
+
+.fork__lines {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.fork__lines line {
+  stroke: var(--c-signal);
+  stroke-width: var(--line-w);
+  stroke-linecap: round;
+}
+.fork__line {
+  stroke-dasharray: 1;
+  transition: stroke-dashoffset var(--d-fast) var(--ease);
+}
+
+/* 누르기: 흰색으로 덮이며 상세로 */
+.fork__white {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: var(--c-white);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--d-scene) var(--ease);
+}
+.fork.is-zoom .fork__white {
+  opacity: 1;
+}
+
+/* 데스크톱 안내판 */
+.fork__plates {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.fork__side {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--s2);
+  padding: 0 var(--side) var(--s6);
+  outline-offset: -6px;
+}
+.fork__side--right {
+  align-items: flex-end;
+}
+.fork__plate {
+  display: grid;
+  gap: var(--s1);
+  width: min(400px, 100%);
+  padding: var(--s3);
+  background: var(--c-white);
+}
+.fork__side--right .fork__plate,
+.fork__side--right .fork__card {
+  text-align: right;
+}
+.fork__name {
+  display: block;
+}
+.fork__more {
+  color: var(--c-sub);
+}
+.fork__card {
+  display: grid;
+  gap: var(--s1);
+  width: min(400px, 100%);
+  padding: var(--s3);
+  background: var(--c-white);
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity var(--d-fast) var(--ease),
+    transform var(--d-fast) var(--ease);
+}
+.fork__card.is-open {
+  opacity: 1;
+  transform: none;
+}
+.fork__goal {
+  font-size: var(--t-small);
+  line-height: 1.6;
+}
+.fork__shot {
+  display: block;
+  aspect-ratio: 16 / 10;
+  margin-top: var(--s1);
+}
+
+/* 모바일 */
+.fork__tap {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  display: flex;
+  align-items: flex-end;
+  padding: var(--s2);
+  color: var(--c-white);
+  outline-offset: -4px;
+}
+.fork__tap--left {
+  left: 0;
+}
+.fork__tap--right {
+  right: 0;
+  justify-content: flex-end;
+}
+.fork__tag {
+  padding: 4px var(--s1);
+  background: rgba(17, 17, 17, 0.6);
+  border-radius: var(--r-plate);
+}
+.fork__cards {
+  display: grid;
+  gap: var(--s2);
+  margin-top: var(--s3);
+}
+.fork__mcard {
+  display: grid;
+  gap: var(--s1);
+  padding: var(--s3);
+  background: var(--c-white);
+}
+.fork--stage:not(.is-visible) {
+  pointer-events: none;
+}

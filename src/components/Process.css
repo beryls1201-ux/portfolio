@@ -1,0 +1,67 @@
+.process {
+  background: var(--c-paper);
+  padding: var(--gap-section) 0;
+}
+.process .stops__dot {
+  background: var(--c-paper);
+}
+.process .stops__stop.is-passed .stops__dot,
+.process .stops__stop.is-now .stops__dot {
+  background: var(--c-signal);
+}
+.process__grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: var(--s5);
+}
+.process__panel {
+  position: sticky;
+  top: calc(var(--topbar-h) + var(--s5));
+  align-self: start;
+  display: grid;
+  gap: var(--s3);
+}
+.process__floor {
+  color: var(--c-sub);
+}
+.process__num {
+  font: 800 var(--t-bignum) / 1 var(--f-mono);
+  letter-spacing: -0.04em;
+}
+.process__panel .stops {
+  margin-top: var(--s4);
+}
+.process__steps {
+  display: grid;
+}
+/* 한 단계당 반 화면씩 */
+.process__step {
+  min-height: 50vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--s2);
+  max-width: var(--w-line);
+}
+.process__meta {
+  color: var(--c-small);
+}
+.process__step .t-step {
+  color: var(--c-black);
+}
+
+@media (max-width: 767px) {
+  .process__grid {
+    grid-template-columns: 1fr;
+  }
+  .process__panel {
+    display: none;
+  }
+  .process__step {
+    min-height: 0;
+    padding: var(--s5) 0;
+  }
+  .process__steps li:first-child {
+    padding-top: 0;
+  }
+}
