@@ -16,6 +16,11 @@
   color: var(--c-white);
   background: linear-gradient(rgba(17, 17, 17, 0.55), rgba(17, 17, 17, 0));
 }
+@media (max-width: 767px) {
+  .topbar--dark.is-solid {
+    background: var(--c-black);
+  }
+}
 .topbar--light {
   color: var(--c-black);
   background: var(--c-white);

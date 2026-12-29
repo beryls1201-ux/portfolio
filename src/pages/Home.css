@@ -13,3 +13,13 @@
 .home.is-arrive--scene {
   animation-duration: var(--d-scene);
 }
+
+/* 모바일: 갈림길 카드가 영상 구간 끝에서 그림 바로 아래로 올라옵니다 */
+.fork-slot {
+  position: relative;
+  z-index: 3;
+  margin-top: calc(-100vh + var(--topbar-h) + 24px + 100vw * 9 / 16);
+  margin-top: calc(-100svh + var(--topbar-h) + 24px + 100vw * 9 / 16);
+  padding-bottom: var(--s5);
+  background: var(--c-black);
+}

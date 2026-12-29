@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { useNavigate } from 'react-router-dom'
 import { CASES } from '../data/content.js'
 import { media, isReduced, useMedia, HOVER_QUERY } from '../lib.js'
@@ -21,7 +22,9 @@ function coverPoint(box, fx, fy) {
   variant
   - stage: 데스크톱. 영상 마지막 장면 위에 그대로 열립니다(visible로 나타남).
   - static: 데스크톱 + 동작 줄이기. 화면 하나짜리 섹션.
-  - section: 모바일. 위에 갈림길 그림, 아래 카드 2장.
+  - section: 모바일 + 동작 줄이기. 위에 갈림길 그림, 아래 카드 2장.
+  - mobile-stage: 모바일. 영상이 넓어져 멈춘 자리에 갈림길 그림이 그대로 남고,
+    카드 2장은 영상 구간 바로 아래(#fork-cards-slot)에서 올라옵니다.
 */
 export default function Fork({ variant, visible = true }) {
   const navigate = useNavigate()
@@ -31,7 +34,11 @@ export default function Fork({ variant, visible = true }) {
   const [hover, setHover] = useState(null)
   const [going, setGoing] = useState(null) // 'line' → 'zoom'
   const [side, setSide] = useState(null)
-  const isSection = variant === 'section'
+  const isSection = variant === 'section' || variant === 'mobile-stage'
+  const [slot, setSlot] = useState(null)
+  useEffect(() => {
+    if (variant === 'mobile-stage') setSlot(document.getElementById('fork-cards-slot'))
+  }, [variant])
 
   useLayoutEffect(() => {
     const el = imgBoxRef.current
@@ -78,6 +85,24 @@ export default function Fork({ variant, visible = true }) {
     onFocus: () => !going && setHover(s),
     onBlur: () => !going && setHover(null),
   })
+
+  const cardsEl = (
+        <div className="fork__cards wrap">
+          {SIDES.map((s) => {
+            const c = CASE_BY_SIDE[s]
+            return (
+              <a key={s} className="fork__mcard plate" {...halfProps(s)}>
+                <span className="t-label">{`${c.no} · ${c.kind}`}</span>
+                <span className="fork__name t-sub">{c.name}</span>
+                <span className="fork__goal">{c.goal}</span>
+                <span className="t-small">{c.role}</span>
+                <img className="fork__shot" src={media(`case/${c.hero}`)} alt="" loading="lazy" />
+                <span className="fork__more t-label">자세히 보기 →</span>
+              </a>
+            )
+          })}
+        </div>
+  )
 
   return (
     <div
@@ -145,23 +170,8 @@ export default function Fork({ variant, visible = true }) {
         </div>
       )}
 
-      {isSection && (
-        <div className="fork__cards wrap">
-          {SIDES.map((s) => {
-            const c = CASE_BY_SIDE[s]
-            return (
-              <a key={s} className="fork__mcard plate" {...halfProps(s)}>
-                <span className="t-label">{`${c.no} · ${c.kind}`}</span>
-                <span className="fork__name t-sub">{c.name}</span>
-                <span className="fork__goal">{c.goal}</span>
-                <span className="t-small">{c.role}</span>
-                <img className="fork__shot" src={media(`case/${c.hero}`)} alt="" loading="lazy" />
-                <span className="fork__more t-label">자세히 보기 →</span>
-              </a>
-            )
-          })}
-        </div>
-      )}
+      {variant === 'section' && cardsEl}
+      {variant === 'mobile-stage' && slot && createPortal(cardsEl, slot)}
 
       <span className="fork__white" aria-hidden="true" />
     </div>

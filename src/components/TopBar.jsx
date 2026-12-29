@@ -60,7 +60,7 @@ export default function TopBar({ hidden }) {
   const pct = active < 0 ? 0 : (active / (STATIONS.length - 1)) * 100
 
   return (
-    <header className={`topbar topbar--${tone} ${hidden ? 'is-hidden' : ''}`}>
+    <header className={`topbar topbar--${tone} ${active >= 0 ? 'is-solid' : ''} ${hidden ? 'is-hidden' : ''}`}>
       <div className="topbar__inner">
         <button type="button" className="topbar__logo" onClick={goTop} aria-label="3F, 맨 위로">
           3F

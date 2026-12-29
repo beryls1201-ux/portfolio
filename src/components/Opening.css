@@ -16,6 +16,17 @@
   overflow: hidden;
   color: var(--c-white);
 }
+.opening__frame {
+  position: absolute;
+  inset: 0;
+}
+.opening__frame.is-moving {
+  inset: auto;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
 .opening__media {
   position: absolute;
   inset: 0;

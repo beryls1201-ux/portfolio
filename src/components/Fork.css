@@ -213,3 +213,23 @@
 .fork--stage:not(.is-visible) {
   pointer-events: none;
 }
+
+/* 모바일: 영상이 넓어져 멈춘 자리에 그대로 */
+.fork--mobile-stage {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--d-fast) var(--ease);
+}
+.fork--mobile-stage.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+.fork--mobile-stage .fork__picture {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--topbar-h) + 24px);
+  aspect-ratio: 16 / 9;
+}

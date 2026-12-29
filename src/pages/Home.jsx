@@ -74,7 +74,8 @@ export default function Home() {
   return (
     <div className={`home ${arrive ? `is-arrive is-arrive--${arrive}` : ''}`} onAnimationEnd={() => setArrive(false)}>
       <Opening onWorkJump={jumpToWork} />
-      {(mobile || reduced) && (
+      {mobile && !reduced && <div id="fork-cards-slot" className="fork-slot" />}
+      {reduced && (
         <section id="work" aria-label="작업">
           <Fork variant={mobile ? 'section' : 'static'} />
         </section>
