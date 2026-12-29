@@ -1,9 +1,10 @@
 // 화면 문구는 docs/02-wireframe.md 그대로 씁니다. 새 문구를 지어 넣지 않습니다.
 
 // 아직 받지 못한 링크·파일은 null로 둡니다. null이면 버튼이 눌리지 않습니다.
+// 이메일 · GitHub 주소는 피그마 포트폴리오 Contact와 같게 씁니다.
 export const LINKS = {
-  email: null,
-  github: null,
+  email: 'beryls1201@gmail.com',
+  github: 'https://github.com/beryls1201-ux',
   portfolioPdf: null,
   resume: null,
 }
@@ -87,7 +88,12 @@ export const CASES = {
     role: '1인 · 기획부터 배포까지',
     tools: 'Figma · Claude · Antigravity · GitHub · Premiere Pro · After Effects',
     period: '2026.11.06 ~ 11.10 (주말 제외 3일)',
-    links: { figma: null, github: null, site: null },
+    hero: 'suwon-hero.webp',
+    links: {
+      figma: 'https://www.figma.com/design/HKx6w77ABG3uVcxjyoshsa',
+      github: 'https://github.com/beryls1201-ux/figma-practice',
+      site: 'https://beryls1201-ux.github.io/figma-practice/en',
+    },
     steps: [
       [
         { t: 'lead', text: '같은 미술관인데, 영문 사이트만 메뉴가 달랐습니다' },
@@ -118,12 +124,40 @@ export const CASES = {
         { t: 'labeled', label: '목표', text: '국·영문 메뉴 차이 0건 · 평가자 모두 단체관람 예약 완료 · 교육·단체관람 정보까지 2~3번 클릭' },
       ],
       [
-        { t: 'pair', caption: '영문 상위 메뉴 4개 → 7개 / 국문과 같은 순서의 7개 구조로 맞췄습니다.' },
-        { t: 'frames', items: ['메인', '상위 메뉴 추가', '하위 메뉴 추가', '단체관람 예약'] },
+        {
+          t: 'pair',
+          before: 'suwon-asis.webp',
+          after: 'suwon-tobe.webp',
+          alt: ['영문 상위 메뉴 4개', '영문 상위 메뉴 7개'],
+          caption: '영문 상위 메뉴 4개 → 7개 / 국문과 같은 순서의 7개 구조로 맞췄습니다.',
+        },
+        {
+          t: 'frames',
+          tall: true,
+          items: [
+            ['메인', 'suwon-wf1.webp'],
+            ['상위 메뉴 추가', 'suwon-wf2.webp'],
+            ['하위 메뉴 추가', 'suwon-wf3.webp'],
+            ['단체관람 예약', 'suwon-wf4.webp'],
+          ],
+        },
         { t: 'labeled', label: '화면 규칙', text: 'Tab으로 열고 Esc로 닫힘 · 본문 17px 이상 · 터치 44px 이상' },
         { t: 'pair', caption: '회색 글자 대비 3.6:1 → 6.5:1' },
         { t: 'p', text: '메뉴 글자를 한국어·영어 두 모드의 변수로 등록해, 언어를 바꿔도 같은 자리에 같은 메뉴가 오게 했습니다.' },
-        { t: 'shots', caption: '완성 화면: 메뉴(위쪽 닫기 X · 상위 메뉴 7개) · 단체관람 예약(PC · 모바일)' },
+        {
+          t: 'shots',
+          caption: '완성 화면: 메뉴(위쪽 닫기 X · 상위 메뉴 7개) · 단체관람 예약(PC · 모바일)',
+          rows: [
+            [
+              ['suwon-shot-menu-m.webp', '모바일 전체 메뉴, 위쪽 닫기 X'],
+              ['suwon-shot-menu-pc.webp', 'PC 펼침 메뉴, 상위 메뉴 7개'],
+            ],
+            [
+              ['suwon-shot-book-pc.webp', 'PC 단체관람 예약'],
+              ['suwon-shot-book-m.webp', '모바일 단체관람 예약'],
+            ],
+          ],
+        },
       ],
       [
         { t: 'p', text: 'React와 React Router로 만들고 GitHub Pages로 배포했습니다.' },
@@ -153,7 +187,12 @@ export const CASES = {
     role: '1인 · 기획부터 배포까지',
     tools: 'Figma · Claude · Antigravity · GitHub · Premiere Pro · Illustrator · After Effects',
     period: '2026.11.12 ~ 11.17 (주말 제외 4일)',
-    links: { figma: null, github: null, site: null },
+    hero: 'onsum-hero.webp',
+    links: {
+      figma: 'https://www.figma.com/design/zFu9WgqZNCjyWiAM8oDvrc/ONSUM',
+      github: 'https://github.com/beryls1201-ux/ONSUM',
+      site: 'https://beryls1201-ux.github.io/ONSUM/',
+    },
     steps: [
       [
         { t: 'lead', text: '향료 이름만으로는 향을 고르기 어려웠습니다' },
@@ -187,7 +226,12 @@ export const CASES = {
         { t: 'labeled', label: '사이트맵', text: '6개 페이지, 주요 동선 메인 → 향 찾기 → 향 소개 → 장바구니·주문' },
         {
           t: 'frames',
-          items: ['메인(나/선물 선택)', '향 찾기(장면 카드 4개 중 하나)', '향 소개(계절 탭 4개)', '장바구니(선택한 향만 주문)'],
+          items: [
+            ['메인(나/선물 선택)', 'onsum-wf1.webp'],
+            ['향 찾기(장면 카드 4개 중 하나)', 'onsum-wf2.webp'],
+            ['향 소개(계절 탭 4개)', 'onsum-wf3.webp'],
+            ['장바구니(선택한 향만 주문)', 'onsum-wf4.webp'],
+          ],
         },
         { t: 'p', text: '방문자가 끝까지 마쳐야 할 곳이 향 찾기 테스트라, 움직임을 질문과 선택에 먼저 모았습니다.' },
         {
@@ -200,7 +244,20 @@ export const CASES = {
           ],
         },
         { t: 'labeled', label: '화면 규칙', text: 'Tab · Enter만으로 끝까지 · 고른 카드는 색만이 아니라 테두리·체크로도 표시 · 동작 줄이기를 켜면 움직임 생략' },
-        { t: 'shots', caption: '완성 화면: 향 찾기 질문(PC · 모바일) · 추천 결과(PC 1~3위 · 모바일 1위)' },
+        {
+          t: 'shots',
+          caption: '완성 화면: 향 찾기 질문(PC · 모바일) · 추천 결과(PC 1~3위 · 모바일 1위)',
+          rows: [
+            [
+              ['onsum-shot-q-pc.webp', 'PC 향 찾기 질문'],
+              ['onsum-shot-q-m.webp', '모바일 향 찾기 질문'],
+            ],
+            [
+              ['onsum-shot-r-pc.webp', 'PC 추천 결과 1~3위'],
+              ['onsum-shot-r-m.webp', '모바일 추천 결과 1위'],
+            ],
+          ],
+        },
         { t: 'small', text: '개선 전후 한 쌍은 없습니다(새로 만든 사이트).' },
       ],
       [

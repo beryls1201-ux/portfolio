@@ -167,8 +167,12 @@
 }
 .fork__shot {
   display: block;
+  width: 100%;
   aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: 50% 45%;
   margin-top: var(--s1);
+  border-radius: var(--r-plate);
 }
 
 /* 모바일 */

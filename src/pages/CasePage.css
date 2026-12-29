@@ -38,8 +38,18 @@
   gap: var(--s1);
 }
 .case__hero {
-  aspect-ratio: 16 / 9;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
   margin-top: var(--s4);
+  border-radius: var(--r-plate);
+}
+.cs-img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-plate);
+  background: var(--c-paper);
 }
 
 .case__body {
@@ -108,10 +118,10 @@
   display: grid;
   gap: var(--s2);
 }
-.cs-pair__row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--s3);
+.cs-shots__row {
+  display: flex;
+  gap: var(--s2);
+  align-items: flex-start;
 }
 .cs-pair figcaption,
 .cs-shots figcaption {
@@ -133,8 +143,8 @@
   display: grid;
   gap: var(--s1);
 }
-.cs-frame {
-  aspect-ratio: 3 / 4;
+.cs-frames:not(.is-tall) {
+  grid-template-columns: repeat(2, 1fr);
 }
 
 .case__end {
@@ -189,9 +199,6 @@
   .case__step {
     scroll-margin-top: calc(var(--topbar-h) + var(--band-h) + var(--s2));
   }
-  .cs-pair__row {
-    grid-template-columns: 1fr;
-  }
   /* 와이어프레임 여러 장은 옆으로 넘겨 봅니다 */
   .cs-frames {
     display: flex;
@@ -202,7 +209,11 @@
     scrollbar-width: none;
   }
   .cs-frames li {
-    flex: 0 0 64%;
+    flex: 0 0 80%;
+    scroll-snap-align: start;
+  }
+  .cs-frames.is-tall li {
+    flex: 0 0 56%;
     scroll-snap-align: start;
   }
   .case__next {

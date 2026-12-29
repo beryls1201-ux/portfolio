@@ -132,7 +132,7 @@ export default function Fork({ variant, visible = true }) {
                 <span className={`fork__card plate ${showCards || active === s ? 'is-open' : ''}`}>
                   <span className="fork__goal">{c.goal}</span>
                   <span className="t-small">{c.role}</span>
-                  <span className="fork__shot slot" aria-label="대표 화면" />
+                  <img className="fork__shot" src={media(`case/${c.hero}`)} alt="" loading="lazy" />
                 </span>
                 <span className="fork__plate plate">
                   <span className="t-label">{s === 'left' ? `← ${c.no} · ${c.kind}` : `${c.no} · ${c.kind}`}</span>
@@ -155,7 +155,7 @@ export default function Fork({ variant, visible = true }) {
                 <span className="fork__name t-sub">{c.name}</span>
                 <span className="fork__goal">{c.goal}</span>
                 <span className="t-small">{c.role}</span>
-                <span className="fork__shot slot" aria-label="대표 화면" />
+                <img className="fork__shot" src={media(`case/${c.hero}`)} alt="" loading="lazy" />
                 <span className="fork__more t-label">자세히 보기 →</span>
               </a>
             )

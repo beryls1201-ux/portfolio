@@ -5,8 +5,19 @@ import { useStepTracker } from '../components/Process.jsx'
 import StopLine from '../components/StopLine.jsx'
 import FloorBand from '../components/FloorBand.jsx'
 import FileLink from '../components/FileLink.jsx'
-import { useMedia, MOBILE_QUERY, scrollToY } from '../lib.js'
+import { useMedia, MOBILE_QUERY, scrollToY, media } from '../lib.js'
+import SIZES from '../data/caseSizes.json'
 import './CasePage.css'
+
+const ratio = (file) => {
+  const [w, h] = SIZES[file] || [4, 3]
+  return w / h
+}
+
+function Img({ name, alt, className = '' }) {
+  const [w, h] = SIZES[name] || []
+  return <img className={`cs-img ${className}`} src={media(`case/${name}`)} alt={alt} width={w} height={h} loading="lazy" decoding="async" />
+}
 
 function Block({ b }) {
   switch (b.t) {
@@ -60,28 +71,34 @@ function Block({ b }) {
         </div>
       )
     case 'pair':
+      if (!b.before) {
+        return (
+          <div className="cs-labeled">
+            <p className="t-label cs-label">개선 전후</p>
+            <p>{b.caption}</p>
+          </div>
+        )
+      }
       return (
         <figure className="cs-pair">
-          <div className="cs-pair__row">
-            <div>
-              <p className="t-label cs-label">개선 전</p>
-              <div className="slot cs-shot" />
-            </div>
-            <div>
-              <p className="t-label cs-label">개선 후</p>
-              <div className="slot cs-shot" />
-            </div>
+          <div>
+            <p className="t-label cs-label">개선 전</p>
+            <Img name={b.before} alt={b.alt[0]} />
+          </div>
+          <div>
+            <p className="t-label cs-label">개선 후</p>
+            <Img name={b.after} alt={b.alt[1]} />
           </div>
           <figcaption>{b.caption}</figcaption>
         </figure>
       )
     case 'frames':
       return (
-        <ul className="cs-frames" tabIndex={0} aria-label="와이어프레임">
-          {b.items.map((x) => (
-            <li key={x}>
-              <div className="slot cs-frame" />
-              <p className="t-small">{x}</p>
+        <ul className={`cs-frames ${b.tall ? 'is-tall' : ''}`} tabIndex={0} aria-label="와이어프레임">
+          {b.items.map(([label, file]) => (
+            <li key={label}>
+              <Img name={file} alt={`와이어프레임 · ${label}`} className="cs-frame" />
+              <p className="t-small">{label}</p>
             </li>
           ))}
         </ul>
@@ -89,7 +106,15 @@ function Block({ b }) {
     case 'shots':
       return (
         <figure className="cs-shots">
-          <div className="slot cs-shot cs-shot--wide" />
+          {b.rows.map((row, r) => (
+            <div key={r} className="cs-shots__row">
+              {row.map(([file, alt]) => (
+                <div key={file} style={{ flex: ratio(file) }}>
+                  <Img name={file} alt={alt} />
+                </div>
+              ))}
+            </div>
+          ))}
           <figcaption>{b.caption}</figcaption>
         </figure>
       )
@@ -167,7 +192,7 @@ export default function CasePage({ slug }) {
             </dd>
           </div>
         </dl>
-        <div className="slot case__hero reveal" style={{ '--i': 3 }} role="img" aria-label="대표 화면" />
+        <img className="case__hero reveal" style={{ '--i': 3 }} src={media(`case/${c.hero}`)} alt={`${c.name} 대표 화면`} width="1000" height="1080" />
       </header>
 
       <div className="case__body wrap" ref={bodyRef}>
